@@ -1,0 +1,44 @@
+# ---------------------------------------------------------------------------
+# Build artifacts (C project)
+# ---------------------------------------------------------------------------
+build/
+*.o
+*.a
+*.so
+*.gch
+
+# Compiled binaries produced by the Makefile
+/my_paint
+/mem_test
+
+# Output image written by the editor / memory test at the repository root
+# (docs/screenshots/*.jpg are intentionally NOT ignored)
+/my_paint.jpg
+/mem_test.jpg
+
+# Coding-style / tooling reports
+coding-style-reports.log
+*.log
+
+# ---------------------------------------------------------------------------
+# Documentation (docs/ — VitePress + npm)
+# ---------------------------------------------------------------------------
+docs/node_modules/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+docs/.temp/
+
+# npm debug output
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ---------------------------------------------------------------------------
+# Editor / OS noise
+# ---------------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

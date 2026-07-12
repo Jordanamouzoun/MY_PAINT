@@ -1,0 +1,31 @@
+# =============================================================================
+#  my_paint -- docker-compose services
+# =============================================================================
+#  my_paint            interactive GUI on the host X server (Linux/X11)
+#  my_paint-memcheck   headless AddressSanitizer run (no display needed)
+#
+#  Examples:
+#     xhost +local:docker
+#     docker compose run --rm my_paint
+#     docker compose run --rm my_paint-memcheck
+# =============================================================================
+services:
+  # Interactive GUI. Requires a Linux host running X11 and, once:
+  #   xhost +local:docker
+  my_paint:
+    build: .
+    image: my_paint
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+      # Saved images (my_paint.jpg) land in ./output on the host.
+      - ./output:/app/output
+    command: ["./my_paint"]
+
+  # Fully headless memory check -- works anywhere, no host display required.
+  my_paint-memcheck:
+    build: .
+    image: my_paint
+    entrypoint: ["sh", "scripts/memcheck.sh"]
+    command: ["asan", "4"]

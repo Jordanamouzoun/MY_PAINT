@@ -1,0 +1,22 @@
+# Keep the Docker build context small and reproducible.
+.git/
+.gitignore
+
+# C build artifacts (rebuilt inside the image)
+build/
+*.o
+/my_paint
+/mem_test
+/my_paint.jpg
+/mem_test.jpg
+
+# Documentation tooling — not needed to build/run the app
+docs/node_modules/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+
+# Logs and editor/OS noise
+*.log
+.vscode/
+.idea/
+.DS_Store
